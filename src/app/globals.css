@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --lake: #12343B;
+  --deodar: #1F4D3A;
+  --mist: #E9EEF0;
+  --mist-surface: #F5F8F9;
+  --geru: #9A3B26;
+  --gold: #D9A441;
+  --ink: #16201E;
+}
+
+@theme inline {
+  --color-lake: var(--lake);
+  --color-deodar: var(--deodar);
+  --color-mist: var(--mist);
+  --color-mist-surface: var(--mist-surface);
+  --color-geru: var(--geru);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --font-display: var(--font-eczar), Georgia, serif;
+  --font-sans: var(--font-mukta), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--mist);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--mist);
+  color: var(--ink);
+  overflow-x: clip;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Visible accessible focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--geru);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Print layout for booking receipts */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-receipt {
+    border: 1px solid #333333 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

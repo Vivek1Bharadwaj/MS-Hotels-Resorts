@@ -1,0 +1,9 @@
+# seo-suite seo-ops/:下列是缓存或原始数据,不提交(可由 runs/*.json 重建)
+cache/
+raw/
+*.lock
+.lock
+monitor/monitor.db
+monitor/monitor.db-*
+monitor/.lock
+monitor/gsc.csv
